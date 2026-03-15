@@ -1,14 +1,19 @@
 const net = require ('node:net') ; 
+const logger = require ('./logger') ("server"); 
 
 const server = net.createServer () ; 
-const port = 6700 ; 
+const port = 6379 ; 
 const host = "127.0.0.1" ; 
 
 server.on ("connection" , (socket) => {
   socket.on ("data", (data) => {
     const reqData = data.toString() ; 
     // console .log("Got ur data") ; 
-    socket.write ("res : " + reqData) ; 
+
+    logger.log (reqData) ; 
+
+    // socket.write ("res : " + reqData) ; 
+    socket. write ('+OK\r\n') ;
   }) ; 
 
   socket .on ("end" , () => {
@@ -17,6 +22,6 @@ server.on ("connection" , (socket) => {
 }) ;
 
 server .listen (port, host, () => {
-  console .log (`Server running at ${host} : ${port}`) ; 
+  logger.log (`Server running at ${host} : ${port}`) ; 
 })
 
